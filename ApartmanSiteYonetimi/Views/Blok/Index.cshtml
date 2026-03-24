@@ -1,0 +1,40 @@
+@model IEnumerable<ApartmanSiteYonetimi.Models.Blok>
+@{ ViewData["Title"] = "Bloklar"; }
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <p class="text-muted mb-0">Toplam <strong>@Model.Count()</strong> blok kayıtlı</p>
+    <a asp-action="Create" class="btn btn-primary-custom"><i class="bi bi-plus-lg"></i> Yeni Blok Ekle</a>
+</div>
+
+<div class="data-table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Blok Adı</th>
+                <th>Kat Sayısı</th>
+                <th style="width: 200px;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td><strong>@item.BlokAdi</strong></td>
+                    <td>@item.KatSayisi</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn-edit"><i class="bi bi-pencil"></i> Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn-delete"><i class="bi bi-trash"></i> Sil</a>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="4" class="text-center py-4 text-muted">Henüz hiç blok eklenmemiş.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

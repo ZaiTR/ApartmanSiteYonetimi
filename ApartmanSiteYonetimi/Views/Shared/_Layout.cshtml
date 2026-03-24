@@ -1,0 +1,110 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+}
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Atak Yönetim</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+
+<body>
+    <div class="app-wrapper">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-logo">
+                <i class="bi bi-building"></i>
+                <span>Atak Yönetim</span>
+            </div>
+            <nav class="sidebar-nav">
+                <a href="@Url.Action("Index", "Admin")"
+                    class="nav-link @(currentController == "Admin" ? "active" : "")">
+                    <i class="bi bi-speedometer2"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/" class="nav-link">
+                    <i class="bi bi-house-door"></i>
+                    <span>Siteye Git (Halka Açık)</span>
+                </a>
+                <div class="nav-section-title">Tablolar</div>
+                <a href="@Url.Action("Index", "Blok")" class="nav-link @(currentController == "Blok" ? "active" : "")">
+                    <i class="bi bi-buildings"></i>
+                    <span>Bloklar</span>
+                </a>
+                <a href="@Url.Action("Index", "Daire")"
+                    class="nav-link @(currentController == "Daire" ? "active" : "")">
+                    <i class="bi bi-door-open"></i>
+                    <span>Daireler</span>
+                </a>
+                <a href="@Url.Action("Index", "Sakin")"
+                    class="nav-link @(currentController == "Sakin" ? "active" : "")">
+                    <i class="bi bi-people"></i>
+                    <span>Sakinler</span>
+                </a>
+                <a href="@Url.Action("Index", "Aidat")"
+                    class="nav-link @(currentController == "Aidat" ? "active" : "")">
+                    <i class="bi bi-cash-stack"></i>
+                    <span>Aidatlar</span>
+                </a>
+                <a href="@Url.Action("Index", "Duyuru")"
+                    class="nav-link @(currentController == "Duyuru" ? "active" : "")">
+                    <i class="bi bi-megaphone"></i>
+                    <span>Duyurular</span>
+                </a>
+                <a href="@Url.Action("Index", "Ariza")"
+                    class="nav-link @(currentController == "Ariza" ? "active" : "")">
+                    <i class="bi bi-tools"></i>
+                    <span>Arızalar</span>
+                </a>
+                <a href="@Url.Action("Index", "Gider")"
+                    class="nav-link @(currentController == "Gider" ? "active" : "")">
+                    <i class="bi bi-wallet2"></i>
+                    <span>Giderler</span>
+                </a>
+                <a href="@Url.Action("Index", "Paylasim")"
+                    class="nav-link @(currentController == "Paylasim" ? "active" : "")">
+                    <i class="bi bi-sharing"></i>
+                    <span>Paylaşımlar</span>
+                </a>
+                <a href="@Url.Action("Index", "Reklam")"
+                    class="nav-link @(currentController == "Reklam" ? "active" : "")">
+                    <i class="bi bi-badge-ad"></i>
+                    <span>Reklamlar</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="content-header">
+                <h1 class="page-title">@ViewData["Title"]</h1>
+            </div>
+
+            @if (TempData["Mesaj"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show mx-4" role="alert">
+                    <i class="bi bi-check-circle me-2"></i>@TempData["Mesaj"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            }
+
+            <div class="content-body">
+                @RenderBody()
+            </div>
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

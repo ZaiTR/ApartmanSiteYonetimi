@@ -1,0 +1,45 @@
+@model ApartmanSiteYonetimi.Models.ArizaKaydi
+@{ ViewData["Title"] = "Arıza Kaydını Sil"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 mt-5 border-top border-danger border-4">
+            <div class="card-body p-5 text-center">
+                <div class="rounded-circle bg-danger bg-opacity-10 p-4 d-inline-block mb-4 text-danger">
+                    <i class="bi bi-exclamation-triangle fs-1"></i>
+                </div>
+                
+                <h3 class="fw-bold text-dark mb-3">Bu arıza kaydını silmek istiyor musunuz?</h3>
+                <p class="text-muted mb-4 px-3">
+                    Bu işlem geri alınamaz. <strong>@Model.Daire?.Blok?.BlokAdi Blok, Daire @Model.Daire?.DaireNo</strong> için oluşturulan arıza kaydı kalıcı olarak silinecektir.
+                </p>
+
+                <div class="bg-light rounded-4 p-4 mb-4 text-start">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-secondary small">Kayıt Tarihi:</span>
+                        <span class="fw-medium small">@Model.KayitTarihi.ToString("dd.MM.yyyy HH:mm")</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-secondary small">Durum:</span>
+                        <span class="badge bg-secondary rounded-pill">@Model.Durum</span>
+                    </div>
+                    <hr class="my-3 opacity-10">
+                    <div class="text-secondary small text-uppercase fw-bold mb-2">Açıklama:</div>
+                    <p class="text-dark small mb-0">@Model.Aciklama</p>
+                </div>
+
+                <form asp-action="Delete">
+                    <input type="hidden" asp-for="Id" />
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-danger btn-lg rounded-pill shadow-sm">
+                            <i class="bi bi-trash me-2"></i> Kaydı Kalıcı Olarak Sil
+                        </button>
+                        <a asp-action="Index" class="btn btn-link text-secondary text-decoration-none">
+                            Vazgeç, Geri Dön
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

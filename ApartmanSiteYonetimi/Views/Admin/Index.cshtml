@@ -1,0 +1,212 @@
+@using ApartmanSiteYonetimi.Models
+@{
+    ViewData["Title"] = "Yönetim Paneli";
+    var sonDuyurular = ViewBag.SonDuyurular as List<Duyuru> ?? new List<Duyuru>();
+    var sonArizalar = ViewBag.SonArizalar as List<ArizaKaydi> ?? new List<ArizaKaydi>();
+    var bekleyenAidatlar = ViewBag.BekleyenAidatlar as List<Aidat> ?? new List<Aidat>();
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4 col-lg-3">
+        <a href="@Url.Action("Index", "Blok")" class="text-decoration-none">
+            <div class="stat-card blok">
+                <div class="stat-icon"><i class="bi bi-buildings"></i></div>
+                <div class="stat-value">@ViewBag.BlokSayisi</div>
+                <div class="stat-label">Toplam Blok</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a href="@Url.Action("Index", "Daire")" class="text-decoration-none">
+            <div class="stat-card daire">
+                <div class="stat-icon"><i class="bi bi-door-open"></i></div>
+                <div class="stat-value">@ViewBag.DaireSayisi</div>
+                <div class="stat-label">Toplam Daire</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a href="@Url.Action("Index", "Sakin")" class="text-decoration-none">
+            <div class="stat-card sakin">
+                <div class="stat-icon"><i class="bi bi-people"></i></div>
+                <div class="stat-value">@ViewBag.SakinSayisi</div>
+                <div class="stat-label">Toplam Sakin</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a href="@Url.Action("Index", "Aidat")" class="text-decoration-none">
+            <div class="stat-card aidat">
+                <div class="stat-icon"><i class="bi bi-cash-stack"></i></div>
+                <div class="stat-value">@ViewBag.OdenmemisAidat</div>
+                <div class="stat-label">Ödenmemiş Aidat</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a href="@Url.Action("Index", "Duyuru")" class="text-decoration-none">
+            <div class="stat-card duyuru">
+                <div class="stat-icon"><i class="bi bi-megaphone"></i></div>
+                <div class="stat-value">@ViewBag.DuyuruSayisi</div>
+                <div class="stat-label">Duyuru</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a href="@Url.Action("Index", "Ariza")" class="text-decoration-none">
+            <div class="stat-card ariza">
+                <div class="stat-icon"><i class="bi bi-tools"></i></div>
+                <div class="stat-value">@ViewBag.ArizaSayisi</div>
+                <div class="stat-label">Arıza Kaydı</div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-4 col-lg-3">
+        <a href="@Url.Action("Index", "Gider")" class="text-decoration-none">
+            <div class="stat-card gider">
+                <div class="stat-icon"><i class="bi bi-wallet2"></i></div>
+                <div class="stat-value">@(((decimal)ViewBag.ToplamGider).ToString("N2")) ₺</div>
+                <div class="stat-label">Toplam Gider</div>
+            </div>
+        </a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-lg-3 col-md-6">
+        <div class="mini-stat-card success">
+            <div class="mini-stat-title">Doluluk Oranı</div>
+            <div class="mini-stat-value">%@ViewBag.DolulukOrani</div>
+            <div class="mini-stat-sub">@ViewBag.DoluDaire dolu / @ViewBag.BosDaire boş</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="mini-stat-card info">
+            <div class="mini-stat-title">Tahsil Edilen Aidat</div>
+            <div class="mini-stat-value">@(((decimal)ViewBag.TahsilEdilen).ToString("N2")) ₺</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="mini-stat-card danger">
+            <div class="mini-stat-title">Bekleyen Aidat Tutarı</div>
+            <div class="mini-stat-value">@(((decimal)ViewBag.BekleyenAidatTutari).ToString("N2")) ₺</div>
+        </div>
+    </div>
+    <div class="col-lg-3 col-md-6">
+        <div class="mini-stat-card @(ViewBag.NetDurum >= 0 ? "success" : "danger")">
+            <div class="mini-stat-title">Net Bakiye</div>
+            <div class="mini-stat-value">@(((decimal)ViewBag.NetDurum).ToString("N2")) ₺</div>
+            <div class="mini-stat-sub">Tahsilat - Gider</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-6">
+        <div class="section-card">
+            <div class="card-header">
+                <i class="bi bi-megaphone me-2"></i>Son Duyurular
+            </div>
+            <div class="card-body">
+                @if (sonDuyurular.Any())
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var d in sonDuyurular)
+                        {
+                            <div class="list-group-item d-flex justify-content-between align-items-start px-4 py-3">
+                                <div>
+                                    <div class="fw-semibold">
+                                        @if (d.Onemli)
+                                        {
+                                            <span class="badge bg-danger me-1">!</span>
+                                        }
+                                        @d.Baslik
+                                    </div>
+                                    <small class="text-muted">@d.Tarih.ToString("dd.MM.yyyy HH:mm")</small>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center text-muted py-4">Henüz duyuru yok</div>
+                }
+            </div>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="section-card">
+            <div class="card-header">
+                <i class="bi bi-tools me-2"></i>Son Arıza Kayıtları
+            </div>
+            <div class="card-body">
+                @if (sonArizalar.Any())
+                {
+                    <div class="list-group list-group-flush">
+                        @foreach (var a in sonArizalar)
+                        {
+                            <div class="list-group-item d-flex justify-content-between align-items-center px-4 py-3">
+                                <div>
+                                    <div class="fw-semibold">@a.Aciklama</div>
+                                    <small class="text-muted">@a.Daire?.Blok?.BlokAdi - Daire @a.Daire?.DaireNo</small>
+                                </div>
+                                <span class="badge-status @(a.Durum == "Çözüldü" ? "badge-success" : a.Durum == "İşlemde" ? "badge-warning" : "badge-danger")">
+                                    @a.Durum
+                                </span>
+                            </div>
+                        }
+                    </div>
+                }
+                else
+                {
+                    <div class="text-center text-muted py-4">Henüz arıza kaydı yok</div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="section-card">
+            <div class="card-header">
+                <i class="bi bi-exclamation-triangle me-2"></i>Takip Edilmesi Gereken Aidatlar
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table mb-0">
+                        <thead>
+                            <tr>
+                                <th>Blok</th>
+                                <th>Daire</th>
+                                <th>Dönem</th>
+                                <th>Tutar</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (bekleyenAidatlar.Any())
+                            {
+                                @foreach (var aidat in bekleyenAidatlar)
+                                {
+                                    <tr>
+                                        <td>@aidat.Daire?.Blok?.BlokAdi</td>
+                                        <td>No: @aidat.Daire?.DaireNo</td>
+                                        <td>@aidat.AidatAyi</td>
+                                        <td>@aidat.Tutar.ToString("N2") ₺</td>
+                                        <td><span class="badge-status badge-danger">Bekliyor</span></td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="5" class="text-center py-4 text-muted">Bekleyen aidat bulunmuyor.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

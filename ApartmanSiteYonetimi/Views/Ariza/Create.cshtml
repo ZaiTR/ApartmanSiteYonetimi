@@ -1,0 +1,54 @@
+@model ApartmanSiteYonetimi.Models.ArizaKaydi
+@{ ViewData["Title"] = "Yeni Arıza Bildirimi"; }
+
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card border-0 shadow-sm rounded-4 mt-4">
+            <div class="card-header bg-transparent border-0 pt-4 px-4">
+                <div class="d-flex align-items-center">
+                    <div class="rounded-circle bg-primary bg-opacity-10 p-3 me-3 text-primary">
+                        <i class="bi bi-tools fs-4"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0">Yeni Arıza Bildirimi</h4>
+                        <p class="text-muted small mb-0">Lütfen arıza detaylarını eksiksiz giriniz.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="card-body p-4">
+                <form asp-action="Create">
+                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+                    
+                    <div class="mb-4">
+                        <label asp-for="DaireId" class="form-label fw-bold"><i class="bi bi-house-door me-1 text-primary"></i> Daire Seçimi</label>
+                        <select asp-for="DaireId" class="form-select rounded-3 py-2" 
+                                asp-items="@(new SelectList(ViewBag.Daireler, "Id", "Ad"))">
+                            <option value="">-- Daire Seçiniz --</option>
+                        </select>
+                        <span asp-validation-for="DaireId" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-4">
+                        <label asp-for="Aciklama" class="form-label fw-bold"><i class="bi bi-chat-left-text me-1 text-primary"></i> Arıza Açıklaması</label>
+                        <textarea asp-for="Aciklama" class="form-control rounded-3" rows="4" placeholder="Lütfen arızayı detaylı bir şekilde açıklayın..."></textarea>
+                        <span asp-validation-for="Aciklama" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2 pt-2">
+                        <button type="submit" class="btn btn-primary px-4 py-2 rounded-pill flex-grow-1 shadow-sm">
+                            <i class="bi bi-check-circle me-1"></i> Kaydı Oluştur
+                        </button>
+                        <a asp-action="Index" class="btn btn-light px-4 py-2 rounded-pill shadow-sm border text-secondary">
+                            Vazgeç
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

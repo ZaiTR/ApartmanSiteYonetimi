@@ -1,0 +1,37 @@
+@model ApartmanSiteYonetimi.Models.Daire
+@{ ViewData["Title"] = "Daire Sil"; }
+
+<div class="form-container">
+    <h4 class="text-danger mb-4"><i class="bi bi-exclamation-triangle-fill"></i> Daireyi Silmek İstediğinize Emin Misiniz?</h4>
+    <hr />
+    
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <dl class="row">
+                <dt class="col-sm-4 fw-bold text-muted">Blok:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Blok.BlokAdi)</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Daire No:</dt>
+                <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.DaireNo)</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Kat:</dt>
+                <dd class="col-sm-8">@Html.DisplayFor(model => model.Kat)</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Metrekare:</dt>
+                <dd class="col-sm-8">@(Model.MetreKare?.ToString() ?? "-") m²</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="alert alert-warning">
+        <i class="bi bi-info-circle"></i> Bu daireye bağlı olan sakinler, aidatlar ve arıza kayıtları da silinebilir. Bu işlem geri alınamaz.
+    </div>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger"><i class="bi bi-trash"></i> Evet, Sil</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">İptal, Listeye Dön</a>
+        </div>
+    </form>
+</div>

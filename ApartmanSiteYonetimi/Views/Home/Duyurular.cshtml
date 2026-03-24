@@ -1,0 +1,65 @@
+@model IEnumerable<ApartmanSiteYonetimi.Models.Duyuru>
+@{
+    ViewData["Title"] = "Tüm Duyurular";
+    Layout = "_PublicLayout";
+}
+
+<div class="mb-4 d-flex align-items-center">
+    <a href="/" class="btn btn-outline-secondary btn-sm me-3 border-0">
+        <i class="bi bi-arrow-left"></i> Geri Dön
+    </a>
+    <h2 class="fw-bold mb-0">Tüm Duyurular</h2>
+</div>
+
+<div class="row">
+    <div class="col-lg-10 mx-auto">
+        @if (Model != null && Model.Any())
+        {
+            <div class="timeline">
+                @foreach (var duyuru in Model)
+                {
+                    <div class="duyuru-card mb-4 p-4 rounded-4 shadow-sm border-0 @(duyuru.Onemli ? "border-start border-danger border-5" : "border-start border-primary border-5") bg-white">
+                        <div class="d-flex justify-content-between align-items-start mb-3">
+                            <h4 class="fw-bold mb-0 @(duyuru.Onemli ? "text-danger" : "text-dark")">
+                                @if (duyuru.Onemli)
+                                {
+                                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                }
+                                @duyuru.Baslik
+                            </h4>
+                            <span class="badge @(duyuru.Onemli ? "bg-danger" : "bg-light text-primary") rounded-pill px-3">
+                                @duyuru.Tarih.ToString("dd MMMM yyyy HH:mm")
+                            </span>
+                        </div>
+                        <div class="duyuru-content text-muted mb-0">
+                            @Html.Raw(duyuru.Icerik.Replace("\n", "<br/>"))
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5 bg-light rounded-4">
+                <i class="bi bi-megaphone text-muted" style="font-size: 3rem;"></i>
+                <p class="mt-3 text-muted">Henüz yayınlanmış bir duyuru bulunmuyor.</p>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <style>
+        .duyuru-card {
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .duyuru-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1) !important;
+        }
+        .duyuru-content {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+    </style>
+}

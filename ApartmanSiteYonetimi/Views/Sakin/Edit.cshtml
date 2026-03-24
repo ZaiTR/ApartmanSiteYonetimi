@@ -1,0 +1,54 @@
+@model ApartmanSiteYonetimi.Models.Sakin
+@{ ViewData["Title"] = "Sakin Düzenle"; }
+
+<div class="form-container">
+    <h4 class="mb-4 text-primary"><i class="bi bi-person-gear"></i> Sakin Düzenle</h4>
+    <hr />
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        <input type="hidden" asp-for="Id" />
+
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="AdSoyad" class="form-label fw-bold"></label>
+                <input asp-for="AdSoyad" class="form-control" />
+                <span asp-validation-for="AdSoyad" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label asp-for="DaireId" class="form-label fw-bold"></label>
+                <select asp-for="DaireId" class="form-select" asp-items="ViewBag.Daireler"></select>
+                <span asp-validation-for="DaireId" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="Telefon" class="form-label fw-bold"></label>
+                <input asp-for="Telefon" class="form-control" />
+                <span asp-validation-for="Telefon" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <label asp-for="Email" class="form-label fw-bold"></label>
+                <input asp-for="Email" class="form-control" type="email" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <label asp-for="GirisTarihi" class="form-label fw-bold"></label>
+                <input asp-for="GirisTarihi" class="form-control" type="date" />
+                <span asp-validation-for="GirisTarihi" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mt-4 border-top pt-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary-custom"><i class="bi bi-save"></i> Güncelle</button>
+            <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Listeye Dön</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,153 @@
+@model IEnumerable<ApartmanSiteYonetimi.Models.Daire>
+@using Microsoft.AspNetCore.Mvc.Rendering
+@{
+    ViewData["Title"] = "Daireler";
+    var bloklar = ViewBag.Bloklar as SelectList;
+    bool? aktifMi = ViewBag.AktifMi != null ? (bool?)ViewBag.AktifMi : null;
+    bool? doluMu = ViewBag.DoluMu != null ? (bool?)ViewBag.DoluMu : null;
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="mini-stat-card">
+            <div class="mini-stat-title">Toplam Daire</div>
+            <div class="mini-stat-value">@ViewBag.ToplamDaire</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="mini-stat-card success">
+            <div class="mini-stat-title">Dolu Daire</div>
+            <div class="mini-stat-value">@ViewBag.DoluDaire</div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="mini-stat-card warning">
+            <div class="mini-stat-title">Boş Daire</div>
+            <div class="mini-stat-value">@ViewBag.BosDaire</div>
+        </div>
+    </div>
+</div>
+
+<div class="filter-card mb-3">
+    <form method="get" class="row g-3 align-items-end">
+        <div class="col-md-4">
+            <label class="form-label">Blok</label>
+            <select name="blokId" asp-items="bloklar" class="form-select">
+                <option value="">Tümü</option>
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Aktiflik</label>
+            <select name="aktifMi" class="form-select">
+                @if (aktifMi == true)
+                {
+                    <option value="">Tümü</option>
+                    <option value="true" selected>Aktif</option>
+                    <option value="false">Pasif</option>
+                }
+                else if (aktifMi == false)
+                {
+                    <option value="">Tümü</option>
+                    <option value="true">Aktif</option>
+                    <option value="false" selected>Pasif</option>
+                }
+                else
+                {
+                    <option value="" selected>Tümü</option>
+                    <option value="true">Aktif</option>
+                    <option value="false">Pasif</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-3">
+            <label class="form-label">Doluluk</label>
+            <select name="doluMu" class="form-select">
+                @if (doluMu == true)
+                {
+                    <option value="">Tümü</option>
+                    <option value="true" selected>Dolu</option>
+                    <option value="false">Boş</option>
+                }
+                else if (doluMu == false)
+                {
+                    <option value="">Tümü</option>
+                    <option value="true">Dolu</option>
+                    <option value="false" selected>Boş</option>
+                }
+                else
+                {
+                    <option value="" selected>Tümü</option>
+                    <option value="true">Dolu</option>
+                    <option value="false">Boş</option>
+                }
+            </select>
+        </div>
+        <div class="col-md-2 d-flex gap-2">
+            <button type="submit" class="btn btn-primary-custom w-100"><i class="bi bi-funnel"></i> Filtrele</button>
+            <a asp-action="Index" class="btn btn-outline-secondary w-100">Temizle</a>
+        </div>
+    </form>
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <p class="text-muted mb-0">Listelenen <strong>@Model.Count()</strong> daire</p>
+    <a asp-action="Create" class="btn btn-primary-custom"><i class="bi bi-plus-lg"></i> Yeni Daire Ekle</a>
+</div>
+
+<div class="data-table-container">
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Blok</th>
+                <th>Daire No</th>
+                <th>Kat</th>
+                <th>Metrekare</th>
+                <th>Durum</th>
+                <th>Doluluk</th>
+                <th style="width: 200px;">İşlemler</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                var dolu = item.Sakinler != null && item.Sakinler.Any();
+                <tr>
+                    <td><span class="badge bg-info">@item.Blok?.BlokAdi</span></td>
+                    <td><strong>@item.DaireNo</strong></td>
+                    <td>@item.Kat</td>
+                    <td>@(item.MetreKare.HasValue ? item.MetreKare + " m²" : "-")</td>
+                    <td>
+                        @if (item.DurumAktifMi)
+                        {
+                            <span class="text-success"><i class="bi bi-check-circle-fill"></i> Aktif</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger"><i class="bi bi-x-circle-fill"></i> Pasif</span>
+                        }
+                    </td>
+                    <td>
+                        @if (dolu)
+                        {
+                            <span class="badge-status badge-success"><i class="bi bi-house-check-fill"></i> Dolu</span>
+                        }
+                        else
+                        {
+                            <span class="badge-status badge-warning"><i class="bi bi-house-dash-fill"></i> Boş</span>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn-edit"><i class="bi bi-pencil"></i> Düzenle</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn-delete"><i class="bi bi-trash"></i> Sil</a>
+                    </td>
+                </tr>
+            }
+            @if (!Model.Any())
+            {
+                <tr>
+                    <td colspan="7" class="text-center py-4 text-muted">Filtreye uygun daire bulunamadı.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

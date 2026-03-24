@@ -1,0 +1,40 @@
+@model ApartmanSiteYonetimi.Models.Sakin
+@{ ViewData["Title"] = "Sakin Sil"; }
+
+<div class="form-container">
+    <h4 class="text-danger mb-4"><i class="bi bi-person-x-fill"></i> Sakini Silmek İstediğinize Emin Misiniz?</h4>
+    <hr />
+    
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <dl class="row">
+                <dt class="col-sm-4 fw-bold text-muted">Ad Soyad:</dt>
+                <dd class="col-sm-8 fw-bold">@Html.DisplayFor(model => model.AdSoyad)</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Daire:</dt>
+                <dd class="col-sm-8">
+                    <span class="badge bg-secondary">@Model.Daire?.Blok?.BlokAdi</span>
+                    <span class="badge bg-info">No: @Model.Daire?.DaireNo</span>
+                </dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Telefon:</dt>
+                <dd class="col-sm-8">@(Model.Telefon ?? "-")</dd>
+
+                <dt class="col-sm-4 fw-bold text-muted">Giriş Tarihi:</dt>
+                <dd class="col-sm-8">@Model.GirisTarihi.ToString("dd.MM.yyyy")</dd>
+            </dl>
+        </div>
+    </div>
+
+    <div class="alert alert-warning">
+        <i class="bi bi-info-circle"></i> Bu sakini sildiğinizde, geçmiş borç kayıtları (varsa) saklanmaya devam edecektir ancak sakin kaydı sistemden kalkacaktır.
+    </div>
+
+    <form asp-action="Delete">
+        <input type="hidden" asp-for="Id" />
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-danger"><i class="bi bi-person-x"></i> Evet, Sil</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">İptal, Listeye Dön</a>
+        </div>
+    </form>
+</div>

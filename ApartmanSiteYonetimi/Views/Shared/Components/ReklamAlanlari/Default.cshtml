@@ -1,0 +1,32 @@
+@model IEnumerable<ApartmanSiteYonetimi.Models.Reklam>
+
+@if (Model != null && Model.Any())
+{
+        <div class="reklam-container mt-4 mt-lg-0">
+        @foreach (var reklam in Model)
+        {
+                    <div class="card border-0 shadow-sm mb-3 overflow-hidden reklam-card">
+                @if (!string.IsNullOrEmpty(reklam.YonlendirmeLinki))
+                {
+                                <a href="@reklam.YonlendirmeLinki" target="_blank" rel="noopener noreferrer" class="d-block w-100" title="@reklam.Baslik">
+                                    <img src="@reklam.GorselYolu" alt="@reklam.Baslik" class="img-fluid w-100" />
+                                </a>
+                }
+                else
+                {
+                                <img src="@reklam.GorselYolu" alt="@reklam.Baslik" class="img-fluid w-100" title="@reklam.Baslik" />
+                }
+                    </div>
+        }
+        </div>
+}
+
+<style>
+    .reklam-card {
+        transition: transform 0.2s ease;
+        border-radius: 0.75rem;
+    }
+    .reklam-card:hover {
+        transform: translateY(-3px);
+    }
+</style>

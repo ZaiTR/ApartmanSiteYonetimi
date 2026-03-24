@@ -1,0 +1,84 @@
+@model ApartmanSiteYonetimi.Models.Reklam
+@{
+    ViewData["Title"] = "Reklamı Düzenle";
+}
+
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-white border-bottom-0 pt-4 pb-0">
+        <h4 class="mb-0 text-primary">Reklam Bilgilerini Güncelle</h4>
+    </div>
+    <div class="card-body p-4">
+        <form asp-action="Edit" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="GorselYolu" />
+            <input type="hidden" asp-for="EklenmeTarihi" />
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label asp-for="Baslik" class="form-label"></label>
+                        <input asp-for="Baslik" class="form-control" />
+                        <span class="validation-message" asp-validation-for="Baslik"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="YonlendirmeLinki" class="form-label"></label>
+                        <input asp-for="YonlendirmeLinki" class="form-control" />
+                        <span class="validation-message" asp-validation-for="YonlendirmeLinki"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label asp-for="Konum" class="form-label"></label>
+                            <select asp-for="Konum" class="form-select">
+                                <option value="Sol">Sol Blok</option>
+                                <option value="Sag">Sağ Blok</option>
+                            </select>
+                            <span class="validation-message" asp-validation-for="Konum"></span>
+                        </div>
+                        <div class="col-md-6 mb-3 d-flex align-items-end">
+                            <div class="form-check form-switch mb-2">
+                                <input class="form-check-input" type="checkbox" role="switch" asp-for="AktifMi">
+                                <label class="form-check-label" asp-for="AktifMi">Yayında (Aktif)</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="mb-4">
+                        <label class="form-label">Mevcut Görsel</label>
+                        <div class="mb-3 text-center p-2 border rounded">
+                            @if (!string.IsNullOrEmpty(Model.GorselYolu))
+                            {
+                                <img src="@Model.GorselYolu" alt="Mevcut Görsel" class="img-fluid rounded"
+                                    style="max-height: 150px;" />
+                            }
+                            else
+                            {
+                                <div class="text-muted py-4">Görsel bulunamadı</div>
+                            }
+                        </div>
+                        <label class="form-label">Görseli Değiştir (Opsiyonel)</label>
+                        <input type="file" name="resimDosyasi" class="form-control" accept="image/*" />
+                    </div>
+                </div>
+            </div>
+
+            <hr class="my-4" />
+            <div class="d-flex justify-content-end gap-2">
+                <a asp-action="Index" class="btn btn-light px-4">İptal</a>
+                <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-check2-circle me-1"></i> Güncelle
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

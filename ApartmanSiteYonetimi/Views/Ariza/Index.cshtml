@@ -1,0 +1,115 @@
+@model IEnumerable<ApartmanSiteYonetimi.Models.ArizaKaydi>
+@{ ViewData["Title"] = "Arıza Takip Paneli"; }
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0 text-primary">
+            <i class="bi bi-tools me-2"></i>Arıza Takip Paneli
+        </h2>
+        <p class="text-muted mb-0">Toplam <strong>@Model.Count()</strong> arıza bildirimi bulunmaktadır</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary px-4 py-2 shadow-sm rounded-pill">
+        <i class="bi bi-plus-lg me-2"></i> Yeni Arıza Bildirimi
+    </a>
+</div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show rounded-4 shadow-sm border-0 mb-4" role="alert">
+        <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+
+<div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+    <div class="card-body p-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="bg-light">
+                    <tr>
+                        <th class="ps-4 py-3 border-0 text-secondary small text-uppercase">Daire</th>
+                        <th class="py-3 border-0 text-secondary small text-uppercase">Kayıt Tarihi</th>
+                        <th class="py-3 border-0 text-secondary small text-uppercase">Açıklama</th>
+                        <th class="py-3 border-0 text-secondary small text-uppercase text-center">Durum</th>
+                        <th class="py-3 border-0 text-secondary small text-uppercase">Çözüm</th>
+                        <th class="pe-4 py-3 border-0 text-secondary small text-uppercase text-end">İşlemler</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex align-items-center">
+                                    <div class="rounded-circle bg-primary bg-opacity-10 p-2 me-3 text-primary">
+                                        <i class="bi bi-house-door"></i>
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold text-dark">@item.Daire?.Blok?.BlokAdi Blok</div>
+                                        <div class="text-muted small">No: @item.Daire?.DaireNo</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="text-dark">@item.KayitTarihi.ToString("dd MMM yyyy")</div>
+                                <div class="text-muted small">@item.KayitTarihi.ToString("HH:mm")</div>
+                            </td>
+                            <td>
+                                <div class="text-truncate" style="max-width: 250px;" title="@item.Aciklama">
+                                    @item.Aciklama
+                                </div>
+                            </td>
+                            <td class="text-center">
+                                @{
+                                    var badgeClass = item.Durum switch {
+                                        "Beklemede" => "bg-danger bg-opacity-10 text-danger border-danger border-opacity-25",
+                                        "Devam Ediyor" => "bg-warning bg-opacity-10 text-warning border-warning border-opacity-25",
+                                        "Çözüldü" => "bg-success bg-opacity-10 text-success border-success border-opacity-25",
+                                        _ => "bg-secondary bg-opacity-10 text-secondary border-secondary border-opacity-25"
+                                    };
+                                }
+                                <span class="badge @badgeClass rounded-pill px-3 py-2 border">
+                                    @item.Durum
+                                </span>
+                            </td>
+                            <td>
+                                @if (item.CozumTarihi.HasValue)
+                                {
+                                    <div class="text-success small fw-medium">
+                                        <i class="bi bi-calendar-check me-1"></i> @item.CozumTarihi.Value.ToString("dd.MM.yyyy")
+                                    </div>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">---</span>
+                                }
+                            </td>
+                            <td class="text-end pe-4">
+                                <div class="btn-group shadow-sm rounded-pill overflow-hidden border">
+                                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-white btn-sm px-3 py-2 text-primary border-0" title="Düzenle">
+                                        <i class="bi bi-pencil-square"></i>
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-white btn-sm px-3 py-2 text-danger border-0 border-start" title="Sil">
+                                        <i class="bi bi-trash"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-5">
+                                <div class="py-4">
+                                    <i class="bi bi-clipboard-x display-4 text-muted opacity-25 d-block mb-3"></i>
+                                    <h5 class="text-muted fw-normal">Henüz hiç arıza kaydı yok.</h5>
+                                
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

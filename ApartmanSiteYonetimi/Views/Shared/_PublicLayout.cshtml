@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Atak Site Sakinleri Portalı</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <style>
+        body {
+            background-color: #f4f7f6;
+        }
+
+        .public-navbar {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 1rem 0;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: #2c3e50;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-brand i {
+            color: #3498db;
+            font-size: 1.5rem;
+        }
+
+        .main-container {
+            padding: 3rem 0;
+        }
+
+        footer {
+            background: white;
+            padding: 2rem 0;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .sticky-ad-container {
+            position: sticky;
+            top: 2rem;
+            z-index: 10;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav class="navbar navbar-expand-lg public-navbar sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="/">
+                    <i class="bi bi-building text-primary"></i>
+                    <span>Atak Site Yönetimi</span>
+                </a>
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#publicNavbar"
+                    aria-controls="publicNavbar" aria-expanded="false" aria-label="Menüyü Aç">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="publicNavbar">
+                    <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium px-3" asp-controller="Home" asp-action="Index">Ana Sayfa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium px-3" asp-controller="Home" asp-action="Duyurular">Duyurular</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link fw-medium px-3" asp-controller="Paylasim" asp-action="Index">Paylaşımlar</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container-fluid main-container text-content px-lg-4 px-xl-5">
+        <div class="row w-100 mx-0 justify-content-center">
+            <!-- Sol Reklam Alanı -->
+            <div class="col-lg-2 col-12 mb-4 mb-lg-0 order-2 order-lg-1">
+                <div class="sticky-ad-container">
+                    @await Component.InvokeAsync("ReklamAlanlari", new { konum = "Sol" })
+                </div>
+            </div>
+
+            <!-- Ana İçerik -->
+            <div class="col-lg-8 col-12 px-2 px-md-4 order-1 order-lg-2">
+                @RenderBody()
+            </div>
+
+            <!-- Sağ Reklam Alanı -->
+            <div class="col-lg-2 col-12 mt-4 mt-lg-0 order-3 order-lg-3">
+                <div class="sticky-ad-container">
+                    @await Component.InvokeAsync("ReklamAlanlari", new { konum = "Sag" })
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer mt-auto py-3">
+        <div class="container text-center">
+            <span class="text-muted">&copy; @DateTime.Now.Year - Atak Site Yönetimi</span>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+
+</html>

@@ -1,0 +1,360 @@
+@model ApartmanSiteYonetimi.Models.ViewModels.HomeIndexViewModel
+@{
+    ViewData["Title"] = "Ana Sayfa";
+
+
+
+    Layout = "_PublicLayout";
+}
+
+<div class="hero-section rounded-4 shadow-sm overflow-hidden mb-4">
+    <div class="p-4 p-lg-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <span class="badge rounded-pill text-bg-light text-primary px-3 py-2 mb-3">Atak Site Yönetimi</span>
+                <h1 class="display-5 fw-bold text-white mb-3">Site duyuruları ve genel durum tek ekranda</h1>
+                <p class="lead text-white-50 mb-4">
+                    Güncel duyuruları, site özet bilgilerini ve önemli bildirimleri bu ekrandan kolayca takip
+                    edebilirsiniz.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-action="Duyurular" class="btn btn-light btn-lg rounded-pill px-4">
+                        <i class="bi bi-megaphone me-2"></i>Duyuruları Gör
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="hero-side-card rounded-4 p-4">
+                    <div class="small text-white-50 mb-2">Bugünkü özet</div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-white-50">Toplam duyuru</span>
+                        <strong class="text-white fs-5">@Model.DuyuruSayisi</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="text-white-50">Bekleyen işlem</span>
+                        <strong class="text-white fs-5">@(Model.BekleyenArizaSayisi +
+                            Model.OdenmemisAidatSayisi)</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-white-50">Son güncelleme</span>
+                        <strong class="text-white">@DateTime.Now.ToString("dd.MM.yyyy")</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="summary-card h-100">
+            <div class="summary-icon text-primary"><i class="bi bi-buildings"></i></div>
+            <div class="summary-value">@Model.BlokSayisi</div>
+            <div class="summary-label">Blok</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="summary-card h-100">
+            <div class="summary-icon text-success"><i class="bi bi-door-open"></i></div>
+            <div class="summary-value">@Model.DaireSayisi</div>
+            <div class="summary-label">Daire</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="summary-card h-100">
+            <div class="summary-icon text-warning"><i class="bi bi-people"></i></div>
+            <div class="summary-value">@Model.SakinSayisi</div>
+            <div class="summary-label">Sakin</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="summary-card h-100">
+            <div class="summary-icon text-danger"><i class="bi bi-megaphone"></i></div>
+            <div class="summary-value">@Model.DuyuruSayisi</div>
+            <div class="summary-label">Duyuru</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-lg-8">
+        <div class="content-card h-100">
+            <div class="section-header">
+                <div>
+                    <h3 class="mb-1">Son Duyurular</h3>
+                    <p class="text-muted mb-0">Siteyle ilgili en güncel paylaşımlar</p>
+                </div>
+                <a asp-action="Duyurular" class="btn btn-outline-primary btn-sm rounded-pill px-3">Tümünü Gör</a>
+            </div>
+
+            @if (Model.SonDuyurular.Any())
+            {
+                <div class="timeline mt-4">
+                    @foreach (var duyuru in Model.SonDuyurular)
+                    {
+                        <div class="timeline-item">
+                            <div class="timeline-dot @(duyuru.Onemli ? "important" : "normal")"></div>
+                            <div class="timeline-card @(duyuru.Onemli ? "important-border" : string.Empty)">
+                                <div class="d-flex justify-content-between align-items-start gap-3 flex-wrap mb-2">
+                                    <div>
+                                        <h5 class="fw-bold mb-1 @(duyuru.Onemli ? "text-danger" : "text-dark")">
+                                            @if (duyuru.Onemli)
+
+
+
+                                            {
+                                                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                                            }
+                                            @duyuru.Baslik
+                                        </h5>
+                                        <div class="text-muted small">@duyuru.Tarih.ToString("dd MMMM yyyy HH:mm")</div>
+                                    </div>
+                                    @if (duyuru.Onemli)
+
+
+
+                                    {
+                                        <span class="badge text-bg-danger rounded-pill px-3 py-2">Önemli</span>
+                                    }
+                                </div>
+                                <div class="text-secondary announcement-text">
+                                    @Html.Raw(duyuru.Icerik.Replace("\n", "<br/>"))
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="empty-state mt-4">
+                    <i class="bi bi-megaphone"></i>
+                    <p class="mb-0">Henüz yayınlanmış duyuru bulunmuyor.</p>
+                </div>
+            }
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="content-card mb-4">
+            <div class="section-header mb-3">
+                <div>
+                    <h4 class="mb-1">Önemli Duyurular</h4>
+                    <p class="text-muted mb-0">Öncelikli takip edilmesi gerekenler</p>
+                </div>
+            </div>
+            @if (Model.OnemliDuyurular.Any())
+            {
+                @foreach (var duyuru in Model.OnemliDuyurular)
+
+
+
+                {
+                    <div class="important-notice">
+                        <div class="fw-semibold text-danger mb-1">@duyuru.Baslik</div>
+                        <div class="small text-muted mb-2">@duyuru.Tarih.ToString("dd.MM.yyyy")</div>
+                        <div class="small text-secondary">@(duyuru.Icerik.Length > 110 ? duyuru.Icerik.Substring(0, 110) + "..."
+                    : duyuru.Icerik)</div>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty-mini">Şu anda işaretlenmiş önemli duyuru bulunmuyor.</div>
+            }
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <style>
+        .hero-section {
+            background: linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+        }
+
+        .hero-side-card {
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .16);
+            backdrop-filter: blur(8px);
+        }
+
+        .summary-card,
+        .content-card,
+        .timeline-card,
+        .quick-link-box,
+        .important-notice {
+            background: #fff;
+            border-radius: 1.25rem;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, .06);
+        }
+
+        .summary-card {
+            padding: 1.4rem;
+            text-align: center;
+            border: 1px solid #eef2f7;
+            transition: .2s ease;
+        }
+
+        .summary-card:hover,
+        .quick-link-box:hover,
+        .timeline-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .summary-icon {
+            font-size: 1.8rem;
+            margin-bottom: .75rem;
+        }
+
+        .summary-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+
+        .summary-label {
+            color: #64748b;
+            font-weight: 500;
+        }
+
+        .content-card {
+            padding: 1.5rem;
+            border: 1px solid #eef2f7;
+            height: 100%;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .timeline {
+            position: relative;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: .45rem;
+            top: 1.1rem;
+            bottom: -1.8rem;
+            width: 2px;
+            background: #dbe4f0;
+        }
+
+        .timeline-item:last-child::before {
+            display: none;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 0;
+            top: .85rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+        }
+
+        .timeline-dot.normal {
+            background: #2563eb;
+        }
+
+        .timeline-dot.important {
+            background: #dc2626;
+        }
+
+        .timeline-card {
+            padding: 1.25rem;
+            border: 1px solid #eef2f7;
+        }
+
+        .important-border {
+            border-left: 5px solid #dc2626;
+        }
+
+        .announcement-text {
+            line-height: 1.7;
+        }
+
+        .info-list .info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: .95rem 0;
+            border-bottom: 1px solid #eef2f7;
+            color: #334155;
+        }
+
+        .important-notice {
+            padding: 1rem;
+            border: 1px solid #fee2e2;
+            background: #fff7f7;
+            margin-bottom: .9rem;
+        }
+
+        .important-notice:last-child {
+            margin-bottom: 0;
+        }
+
+        .quick-links-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: .9rem;
+        }
+
+        .quick-link-box {
+            text-decoration: none;
+            color: #0f172a;
+            border: 1px solid #eef2f7;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: .5rem;
+            min-height: 110px;
+            transition: .2s ease;
+        }
+
+        .quick-link-box i {
+            font-size: 1.5rem;
+            color: #2563eb;
+        }
+
+        .empty-state,
+        .empty-mini {
+            background: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            color: #64748b;
+            border-radius: 1rem;
+            padding: 1.2rem;
+            text-align: center;
+        }
+
+        .empty-state i {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: .5rem;
+        }
+
+        @@media (max-width: 991.98px) {
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+}

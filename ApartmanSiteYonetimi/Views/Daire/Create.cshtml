@@ -1,0 +1,56 @@
+@model ApartmanSiteYonetimi.Models.Daire
+@{ ViewData["Title"] = "Yeni Daire Ekle"; }
+
+<div class="form-container">
+    <h4 class="mb-4 text-primary"><i class="bi bi-plus-circle"></i> Yeni Daire Ekle</h4>
+    <hr />
+    <form asp-action="Create">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+        
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label asp-for="BlokId" class="form-label fw-bold"></label>
+                <select asp-for="BlokId" class="form-select" asp-items="ViewBag.Bloklar">
+                    <option value="">-- Blok Seçiniz --</option>
+                </select>
+                <span asp-validation-for="BlokId" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+                <label asp-for="DaireNo" class="form-label fw-bold"></label>
+                <input asp-for="DaireNo" class="form-control" placeholder="Örn: 1A, 25..." />
+                <span asp-validation-for="DaireNo" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <label asp-for="Kat" class="form-label fw-bold"></label>
+                <input asp-for="Kat" class="form-control" type="number" />
+                <span asp-validation-for="Kat" class="text-danger"></span>
+            </div>
+            
+            <div class="col-md-4 mb-3">
+                <label asp-for="MetreKare" class="form-label fw-bold"></label>
+                <input asp-for="MetreKare" class="form-control" type="number" />
+                <span asp-validation-for="MetreKare" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4 mb-3 align-self-end">
+                <div class="form-check form-switch mb-2">
+                    <input class="form-check-input" type="checkbox" asp-for="DurumAktifMi">
+                    <label class="form-check-label fw-bold" asp-for="DurumAktifMi">Daire Aktif Mi?</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-4 border-top pt-3 d-flex gap-2">
+            <button type="submit" class="btn btn-primary-custom"><i class="bi bi-save"></i> Kaydet</button>
+            <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Listeye Dön</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

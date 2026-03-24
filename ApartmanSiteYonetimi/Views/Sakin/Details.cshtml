@@ -1,0 +1,160 @@
+@model ApartmanSiteYonetimi.Models.Sakin
+@{
+    ViewData["Title"] = Model.AdSoyad + " - Detaylar";
+    var aidatlar = Model.Daire?.Aidatlar.OrderByDescending(a => a.AidatAyi).ToList() ?? new List<ApartmanSiteYonetimi.Models.Aidat>();
+}
+
+<div class="row">
+    <!-- Sakin Bilgileri -->
+    <div class="col-md-4">
+        <div class="card mb-4 shadow-sm border-0">
+            <div class="card-header bg-primary text-white">
+                <h5 class="mb-0"><i class="bi bi-person-badge"></i> Sakin Bilgileri</h5>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-3">
+                    <div class="rounded-circle bg-light d-inline-flex align-items-center justify-content-center" style="width: 80px; height: 80px;">
+                        <i class="bi bi-person text-primary" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h4 class="mt-2">@Model.AdSoyad</h4>
+                </div>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span class="text-muted small">Telefon</span>
+                        <span class="fw-bold">@(Model.Telefon ?? "-")</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span class="text-muted small">E-posta</span>
+                        <span class="fw-bold">@(Model.Email ?? "-")</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span class="text-muted small">Giriş Tarihi</span>
+                        <span class="fw-bold">@Model.GirisTarihi.ToString("dd.MM.yyyy")</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0 mb-4">
+            <div class="card-header bg-info text-white">
+                <h5 class="mb-0"><i class="bi bi-door-open"></i> Daire Bilgileri</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span class="text-muted small">Blok</span>
+                        <span class="fw-bold">@Model.Daire?.Blok?.BlokAdi</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span class="text-muted small">Daire No</span>
+                        <span class="fw-bold">No: @Model.Daire?.DaireNo</span>
+                    </li>
+                    <li class="list-group-item d-flex justify-content-between align-items-center px-0">
+                        <span class="text-muted small">Kat</span>
+                        <span class="fw-bold">@Model.Daire?.Kat</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">
+                <h5 class="mb-0"><i class="bi bi-node-plus"></i> Abonelik Bilgileri</h5>
+            </div>
+            <div class="card-body">
+                <ul class="list-group list-group-flush">
+                    @if (Model.Daire?.Abonelikler != null && Model.Daire.Abonelikler.Any())
+                    {
+                        @foreach (var ab in Model.Daire.Abonelikler)
+                        {
+                            <li class="list-group-item px-0">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="text-primary fw-bold small text-uppercase">@ab.Tur</span>
+                                    <span class="fw-bold">@ab.AboneNo</span>
+                                </div>
+                                @if (!string.IsNullOrEmpty(ab.Aciklama))
+                                {
+                                    <div class="small text-muted mt-1">@ab.Aciklama</div>
+                                }
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="list-group-item px-0 text-center text-muted py-3">
+                            Kayıtlı abonelik bulunamadı.
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aidat Geçmişi -->
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                <h5 class="mb-0"><i class="bi bi-cash-stack"></i> Aidat ve Ödeme Geçmişi</h5>
+                <span class="badge bg-light text-success">@Model.GirisTarihi.Year'dan İtibaren</span>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>Dönem</th>
+                                <th>Tutar</th>
+                                <th>Ödeme Tarihi</th>
+                                <th>Durum</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                var girisYili = Model.GirisTarihi.Year;
+                                var listelenenAidatlar = aidatlar.Where(a => {
+                                    if (string.IsNullOrEmpty(a.AidatAyi)) return false;
+                                    var parts = a.AidatAyi.Split(' ');
+                                    if (parts.Length >= 2 && int.TryParse(parts[1], out int yil))
+                                    {
+                                        return yil >= girisYili;
+                                    }
+                                    return true; // Format farklıysa güvenlik için göster
+                                }).ToList();
+                            }
+
+                            @foreach (var aidat in listelenenAidatlar)
+                            {
+                                <tr>
+                                    <td>@aidat.AidatAyi</td>
+                                    <td><strong>@aidat.Tutar.ToString("C2")</strong></td>
+                                    <td>@(aidat.OdemeTarihi?.ToString("dd.MM.yyyy") ?? "-")</td>
+                                    <td>
+                                        @if (aidat.OdendiMi)
+                                        {
+                                            <span class="badge bg-success"><i class="bi bi-check-circle"></i> Ödendi</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger"><i class="bi bi-exclamation-circle"></i> Ödenmedi</span>
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                            @if (!listelenenAidatlar.Any())
+                            {
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted">Bu sakine ait henüz bir aidat kaydı bulunamadı.</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="mt-4">
+    <a asp-action="Index" class="btn btn-outline-secondary"><i class="bi bi-arrow-left"></i> Listeye Dön</a>
+    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning"><i class="bi bi-pencil"></i> Düzenle</a>
+</div>
